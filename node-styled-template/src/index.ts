@@ -50,11 +50,8 @@ export default {
 	 * @returns The response to be sent back to the client
 	 */
 	async fetch(request, env, ctx): Promise<Response> {
-		let response = null as HttpResponse | null;
-		const promise = new Promise<Response>((resolve, reject) => {
-			response = new HttpResponse(resolve);
-		})
-		if(response) ctx.waitUntil(main.fetch(request, env, response));
-		return await promise;
+		return await new Promise<Response>((resolve, reject) => {
+			ctx.waitUntil(main.fetch(request, env, new HttpResponse(resolve)))
+		});
 	},
 } satisfies ExportedHandler<Env>;
